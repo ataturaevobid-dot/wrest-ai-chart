@@ -2,5 +2,5 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wrest-ai-chart",
   "main": "worker.js",
-  "compatibility_date": "2026-12-20"
+  "compatibility_date": "2026-12-19"
 }
