@@ -1,23 +1,31 @@
+
 export default {
   async fetch(request, env) {
     if (request.method === "GET") {
-      return new Response("WREST AI CHART ANALYZER ishlayapti!");
+      return new Response("WREST AI BOT ISHLAYAPTI!");
     }
 
     if (request.method === "POST") {
-      const update = await request.json();
+      try {
+        const update = await request.json();
 
-      if (update.message) {
-        const chatId = update.message.chat.id;
+        if (update.message) {
+          const chatId = update.message.chat.id;
+          const text = update.message.text || "";
 
-        const reply = "WREST AI CHART ANALYZER ishga tushdi! Grafik rasmini yuborishingiz mumkin.";
+          let reply = "Assalomu alaykum! WREST AI botiga xush kelibsiz!";
 
-        if (env.BOT_TOKEN) {
+          if (text === "/start") {
+            reply = "Assalomu alaykum! WREST AI CHART ANALYZER ishga tushdi! Grafik rasmini yuborishingiz mumkin.";
+          }
+
           await fetch(
-            `https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`,
+            `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
             {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json"
+              },
               body: JSON.stringify({
                 chat_id: chatId,
                 text: reply
@@ -25,9 +33,11 @@ export default {
             }
           );
         }
-      }
 
-      return new Response("OK");
+        return new Response("OK");
+      } catch (error) {
+        return new Response("Xatolik yuz berdi", { status: 500 });
+      }
     }
 
     return new Response("Method not allowed", { status: 405 });
